@@ -2,7 +2,7 @@
 
 from argparse import ArgumentParser
 
-from app import __version__, calculate_discount
+from app import __version__, calculate_discount, calculate_total
 
 
 def main() -> None:
@@ -17,6 +17,8 @@ def main() -> None:
     except ValueError as exc:
         parser.error(str(exc))
     print(f"Скидка {rate}%")
+    total = calculate_total(args.amount, args.vip)
+    print(f"К оплате {total:.2f} руб.")
 
 
 if __name__ == "__main__":
