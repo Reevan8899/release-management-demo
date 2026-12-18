@@ -1,0 +1,14 @@
+.wy-side-nav-search, .wy-nav-top {background-color:#016860}
+.wy-nav-side {background-color:#17344a}
+.wy-menu-vertical header,.wy-menu-vertical p.caption {color:#81dccc}
+.wy-nav-content {max-width:1060px}
+.rst-content h1, .rst-content h2 {color:#17344a}
+.rst-content h1 {font-size:1.88rem}
+.rst-content h2 {font-size:1.32rem}
+.rst-content div[class^="highlight"] {background-color:#f4f8fa;border-color:#c8dadb}
+.rst-content div[class^="highlight"] pre {font-size:15px;line-height:1.45}
+.rst-content dl.py dt.sig {border-top:3px solid #016860;background:#e8f5f2;color:#144453}
+.rst-content code.literal {color:#005a56}
+.wy-side-nav-search input[type=text] {border-color:#074f54}
+.wy-table-responsive table td, .wy-table-responsive table th {font-size:15px}
+a {color:#006d68}
