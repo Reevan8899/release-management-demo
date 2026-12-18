@@ -1,0 +1,63 @@
+name: Auto Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-management
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check tagged revision and run tests
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          python -m pip install -r requirements.txt
+          python -m ruff check .
+          python -m pytest -q
+      - name: Build release notes from commits and closed issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/changelog.py "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.md"
+          git diff --check
+          git diff -- CHANGELOG.md
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+              --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+      - name: Record published version in CHANGELOG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git restore -- CHANGELOG.md
+          git switch -c update-changelog origin/main
+          python scripts/changelog.py "$GITHUB_REF_NAME"
+          git add CHANGELOG.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update CHANGELOG for $GITHUB_REF_NAME"
+            git push origin HEAD:main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
