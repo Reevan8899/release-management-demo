@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+
+- Сумма к оплате округляется до копеек после скидки (#1 — Итог с точностью до копейки)
+- Команда показывает процент и итог в рублях (#2 — Расчёт в командной строке)
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
@@ -18,5 +25,6 @@
 - Команда `python -m app 5000 --vip` показывает результат без установки библиотек.
 - При недопустимой сумме пользователь получает сообщение об ошибке.
 
-[Unreleased]: https://github.com/Reevan8899/release-management-demo/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Reevan8899/release-management-demo/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Reevan8899/release-management-demo/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Reevan8899/release-management-demo/releases/tag/v1.0.0
